@@ -1,0 +1,19 @@
+@startuml
+skinparam dpi 190
+skinparam shadowing false
+skinparam monochrome true
+skinparam componentStyle rectangle
+[main] --> [LoginDialog]
+[LoginDialog] --> [AuthManager]
+[main] --> [MainWindow]
+[MainWindow] --> [RecordsPage]
+[RecordsPage] --> [RecordDialog]
+[RecordsPage] --> [RecordService]
+[MainWindow] --> [MatchingService]
+[MatchingService] --> [BinaryStorage]
+[RecordsPage] --> [BinaryStorage]
+[RecordService] --> [BinaryStorage]
+[RecordDialog] --> [Validation]
+[BinaryStorage] --> [Validation]
+[AuthManager] --> [Validation]
+@enduml

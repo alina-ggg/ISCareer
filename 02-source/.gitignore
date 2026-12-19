@@ -1,0 +1,6 @@
+build*/
+screenshots/
+*.dat
+*.lock
+*.tmp.*
+*.user

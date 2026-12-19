@@ -1,0 +1,47 @@
+@startuml
+skinparam dpi 190
+skinparam monochrome true
+skinparam shadowing false
+hide circle
+class MainWindow {
+- resumes, vacancies, selected : BinaryStorage
+- matcher : MatchingService
+- chosenResume() : Record
+- match()
+- generate()
+- viewSelected()
+}
+class MatchingService {
++ compare(resume, vacancy) : MatchResult
++ match(resume, vacancies)
++ select(resume, vacancies, selected) : int
+}
+class BinaryStorage {
+- path : path
+- kind : RecordKind
++ visit(visitor)
++ find(id) : optional<Record>
++ add(record)
++ update(id, record)
++ remove(id)
++ selectFrom(source, predicate)
+}
+class MatchResult {
++ vacancy : Record
++ percent : int
++ passed, failed : vector<string>
++ missingSkills : set<string>
+}
+class Record {
++ id, experience, salary : int
++ name, detail : string
++ specialization, city : string
++ skills : set<string>
+}
+MainWindow *-- "1" MatchingService
+MainWindow *-- "3" BinaryStorage
+MatchingService ..> BinaryStorage
+MatchingService ..> MatchResult
+BinaryStorage ..> Record
+MatchResult *-right- "1" Record
+@enduml

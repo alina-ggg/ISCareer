@@ -16,7 +16,7 @@ mkdir -p screenshots
 ISC_SHOTS="$PWD/screenshots" QT_QPA_PLATFORM=offscreen ./build/gui_tests
 ```
 
-## Чистый запуск на защите
+## Чистый запуск
 
 ```bash
 demo_dir=$(mktemp -d)
